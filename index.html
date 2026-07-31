@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico & Bienestar</title>
+    <style>
+        :root {
+            --primary-blue: #0b3c8c;
+            --dark-blue: #112d61;
+            --accent-purple: #7a1b55;
+            --whatsapp-green: #25d366;
+            --text-dark: #333333;
+            --border-color: #d1d9e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background-image: url('https://i.imgur.com/qiEtso9.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eaeaea;
+            flex-wrap: wrap;
+            gap: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-container img {
+            height: 60px;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #ffffff;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+            border-bottom: 1px solid #f1f1f1;
+            transition: background 0.2s;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-blue);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebd59;
+        }
+
+        .btn-whatsapp svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+        }
+
+        .card-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+
+        .card-btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-tech {
+            background-color: var(--dark-blue);
+            color: white;
+        }
+
+        .btn-wellness {
+            background-color: var(--accent-purple);
+            color: white;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(17, 45, 97, 0.9) 0%, rgba(122, 27, 85, 0.9) 100%);
+            color: white;
+            padding: 40px 5%;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-banner h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 5%;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 25px;
+        }
+
+        .service-card li {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .info-contact-section {
+            display: flex;
+            justify-content: center;
+            padding: 0 5% 50px;
+        }
+
+        .why-us-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            width: 100%;
+            max-width: 830px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--primary-blue);
+            backdrop-filter: blur(5px);
+        }
+
+        .why-us-box h3 {
+            font-size: 20px;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .why-us-box ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .why-us-box li {
+            font-size: 14px;
+            color: #555;
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0b1d3a 0%, #22122b 100%);
+            color: #ffffff;
+            padding: 40px 5% 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: auto;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-col h5 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
+        }
+
+        .footer-col p, .footer-col a {
+            font-size: 12px;
+            color: #d1d9e6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .footer-col a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* LOGOTIPO CIRCULAR MÁS GRANDE EN EL FOOTER */
+        .footer-logo-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            background-color: #ffffff;
+            padding: 4px;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo-text {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* SOLAMENTE EL ICONO DE WHATSAPP SIN CÍRCULO VERDE DE FONDO (MANTENIENDO EL TAMAÑO) */
+        .social-icon-whatsapp {
+            width: 38px;
+            height: 38px;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .social-icon-whatsapp:hover {
+            transform: scale(1.15);
+        }
+
+        .social-icon-whatsapp svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--whatsapp-green);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .why-us-box ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <header>
+            <div class="logo-container">
+                <img src="https://i.imgur.com/Hamzzec.png" alt="Logo Soporte Técnico & Bienestar">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li class="dropdown">
+                        <a href="#">Servicios ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://wa.me/50496145044?text=Hola,%20deseo%20soporte%20técnico." target="_blank">💻 Soporte Técnico General</a>
+                            <a href="https://wa.me/50496145044?text=Hola,%20deseo%20información%20sobre%20mantenimiento%20preventivo." target="_blank">⚙️ Mantenimiento Preventivo</a>
+                            <a href="https://wa.me/50496145044?text=Hola,%20deseo%20información%20sobre%20mantenimiento%20correctivo." target="_blank">🛠️ Mantenimiento Correctivo</a>
+                            <a href="https://wa.me/50496145044?text=Hola,%20deseo%20información%20sobre%20la%20línea%20de%20cuidado%20y%20bienestar." target="_blank">🌿 Línea de Cuidado y Bienestar</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/50496145044?text=Hola,%20vengo%20de%20su%20sitio%20web%20y%20deseo%20contactarles." target="_blank" class="btn-whatsapp">
+                            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                            Contactar WhatsApp
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="hero-banner">
+            <h1>Nuestros Servicios y Productos</h1>
+        </div>
+
+        <div class="services-container">
+            <div class="service-card" style="border-top: 4px solid var(--dark-blue);">
+                <div>
+                    <div class="service-header">
+                        <span>💻</span>
+                        <div><strong>Soporte Técnico</strong></div>
+                    </div>
+                    <ul>
+                        <li>Diagnóstico especializado</li>
+                        <li>Reparación de equipos</li>
+                        <li>Configuración de redes y software</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/50496145044?text=Hola,%20deseo%20dar%20mantenimiento%20o%20arreglar%20mi%20dispositivo." target="_blank" class="card-btn btn-tech">
+                    🛠️ Arreglar o Dar Mantenimiento
+                </a>
+            </div>
+
+            <div class="service-card" style="border-top: 4px solid var(--accent-purple);">
+                <div>
+                    <div class="service-header">
+                        <span>🌿</span>
+                        <div><strong>Cuidado Personal y Bienestar</strong></div>
+                    </div>
+                    <ul>
+                        <li>• Cuidado Personal y Pies</li>
+                        <li>• Línea de Maquillaje y Belleza</li>
+                        <li>• Jabones Artesanales</li>
+                        <li>• Champú Natural</li>
+                    </ul>
+                </div>
+                <a href="catalogodeproductos.html" class="card-btn btn-wellness">
+                    📦 Ver Catálogo de Productos
+                </a>
+            </div>
+        </div>
+
+        <section class="info-contact-section">
+            <div class="why-us-box">
+                <h3>¿Por Qué Nosotros?</h3>
+                <ul>
+                    <li>• Ofrecemos soporte preventivo y correctivo especializado.</li>
+                    <li>• Realizamos la instalación de la versión de Windows que prefieras.</li>
+                    <li>• Activamos tu licencia de Microsoft Office de manera segura.</li>
+                    <li>• Nos encargamos de la activación profesional de tu sistema operativo Windows.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-col">
+            <div class="logo-container" style="align-items: flex-start;">
+                <img src="https://i.imgur.com/Hamzzec.png" alt="Logo" class="footer-logo-circle">
+                <span class="footer-logo-text">SOPORTE TÉCNICO & BIENESTAR</span>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Contacto</h5>
+            <p>💻 Soporte Técnico</p>
+            <p>📞 +504 9614 5044</p>
+            <p>✉️ <a href="mailto:soporte.tecnico.bienestar@gmail.com">cerritos.alito.yale119@gmail.com</a></p>
+        </div>
+        <div class="footer-col">
+            <h5>Redes Sociales</h5>
+            <div class="social-icons">
+                <a href="https://wa.me/50496145044?text=Hola,%20vengo%20de%20su%20sitio%20web." target="_blank" class="social-icon-whatsapp" title="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

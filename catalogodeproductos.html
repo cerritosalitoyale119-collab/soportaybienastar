@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - Soporte Técnico & Bienestar</title>
+    <style>
+        :root {
+            --primary-blue: #0b3c8c;
+            --dark-blue: #112d61;
+            --accent-purple: #7a1b55;
+            --light-bg: #f8f9fa;
+            --text-dark: #333333;
+            --border-color: #d8dde6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background-image: url('https://i.imgur.com/qiEtso9.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-container img {
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 11px;
+            color: var(--dark-blue);
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .logo-subtext {
+            font-size: 9px;
+            color: #555;
+        }
+
+        .catalog-banner {
+            background: linear-gradient(135deg, var(--dark-blue), var(--accent-purple));
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .catalog-banner h1 {
+            font-size: clamp(24px, 3vw, 32px);
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .products-section {
+            padding: 0 5% 50px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            color: var(--dark-blue);
+            margin: 30px 0 20px;
+            border-left: 4px solid var(--accent-purple);
+            padding-left: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-blue { background-color: rgba(235, 243, 250, 0.75); }
+        .card-pink { background-color: rgba(253, 238, 242, 0.75); }
+        .card-purple { background-color: rgba(244, 238, 250, 0.75); }
+        .card-green { background-color: rgba(235, 247, 240, 0.75); }
+        .card-yellow { background-color: rgba(254, 249, 231, 0.75); }
+        .card-orange { background-color: rgba(253, 242, 233, 0.75); }
+        .card-teal { background-color: rgba(230, 249, 247, 0.75); }
+        .card-rose { background-color: rgba(255, 235, 238, 0.75); }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image-container img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .product-details-dropdown {
+            max-height: 0;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-top: 1px dashed var(--border-color);
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 15px;
+            font-size: 11px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .product-card:hover .product-details-dropdown {
+            max-height: 380px;
+            padding: 12px 15px;
+        }
+
+        .product-details-dropdown h4 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .product-details-dropdown p {
+            margin-bottom: 0;
+            white-space: pre-line;
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            padding: 30px 5%;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <header>
+            <div class="logo-container">
+                <img src="https://i.imgur.com/Hamzzec.png" alt="Logo Soporte Técnico & Bienestar">
+                <span class="logo-text">SOPORTE TÉCNICO & BIENESTAR</span>
+                <span class="logo-subtext">Cuidado Técnico • Equilibrio Humano</span>
+            </div>
+        </header>
+
+        <div class="catalog-banner">
+            <h1>Línea Exclusiva de Bienestar & Cuidado Personal</h1>
+        </div>
+
+        <div class="products-section">
+            <h2 class="category-title">Nuestros Productos Disponibles</h2>
+
+            <div class="product-grid">
+
+                <div class="product-card card-blue">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/6932511227611_1.jpg?v=1773071237&width=1200" alt="Pasta Dental Blanqueadora con Carbón Activado">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Pasta dental blanqueadora con carbón activado de coco y menta verde aichun beauty 100g</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Aichun beauty coconut charcoal toothpaste – blanqueamiento 3D.
+
+<b>Tipo de producto:</b> Pasta dental blanqueadora con carbón activado de coco.
+
+<b>Ingredientes principales:</b> Carbón activado de coco y menta verde (spearmint).
+
+<b>Beneficios principales:</b>
+<b>Blanqueamiento rápido 3D:</b> El carbón activado actúa como un imán que absorbe las manchas superficiales causadas por café, té, vino y tabaco.
+<b>Desintoxicación profunda:</b> Ayuda a eliminar toxinas y bacterias de toda la cavidad bucal.
+<b>Acción antiinflamatoria:</b> Contribuye a reducir la inflamación de las encías.
+<b>Aliento de menta verde:</b> Proporciona un frescor intenso y duradero.
+
+<b>Contenido:</b> 100 g.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-pink">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/b6c8d84b-f823-4aa8-90e6-75411f63be0c.jpg?v=1749508279&width=800" alt="BIOAQUA Rice Raw Pulp Sunscreen">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Protector solar de pulpa cruda de arroz spf50 blanqueador refrescante y no graso bioaqua 40g</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Bioaqua™ rice raw pulp sunscreen spf50+ pa+++ – protector solar de pulpa de arroz (40g).
+
+<b>Características principales:</b>
+<b>Protección solar:</b> Spf50+ pa+++ contra rayos uva y uvb.
+<b>Extracto de pulpa de arroz:</b> Nutre la barrera cutánea y promueve una piel luminosa.
+<b>Textura ligera:</b> Fórmula no grasa de rápida absorción.
+
+<b>Contenido:</b> 40 g.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-purple">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/4b363358-a5b1-460b-83ad-e17e8fd1e944.jpg?v=1764025952&width=800" alt="Fruit of the Wokali Mascarilla Facial de Avena">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Mascarilla facial de avena hidratante y antienvejecimiento, acido hialuronico, vitamina e y b3 30ml</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Fruit of the wokali professional care avena mascarilla facial hidratante.
+
+<b>Beneficios:</b>
+<b>Hidratación intensiva:</b> Restaura y retiene la humedad.
+<b>Ácido hialurónico:</b> Mejora la textura de la piel al instante.
+<b>Contenido:</b> 30 ml.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-green">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/drgnblldd_1.jpg?v=1769891254&width=1200" alt="Mascarilla Facial para Ojos Kormesic">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Mascarilla facial para ojos sangre de grado efecto bótox kormesic 7.5g x un par</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Kormesic botox dragon's blood – mascarilla para ojos antienvejecimiento.
+
+<b>Características:</b>
+Reducción de líneas finas, propiedades antiarrugas y blanqueadoras.
+<b>Componentes:</b> Acetil hexapéptido-8 + sangre de grado.
+<b>Contenido:</b> 7.5g x un par.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-yellow">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/12d12500-b02e-422f-b582-e2c69ffdf138.jpg?v=1766857632&width=800" alt="Aceite Capilar Kormesic">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Aceite para el cabello de queratina y bótox fortalecedor de raices anticaida kormesic 100ml</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Kormesic - aceite potenciador capilar de queratina y bótox.
+
+<b>Beneficios:</b>
+Fortalecimiento de raíces, mejora estructural con colágeno y queratina, y brillo radiante.
+<b>Contenido:</b> 100 ml.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-orange">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/89e834b9-e05d-4122-8da3-de704d80735d.jpg?v=1762217450&width=600" alt="Suero Facial Vitamina E">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Suero facial en capsulas de esencia de vitamina e suavizante essense</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Facial essense vitamin e – suero facial suavizante.
+Nutrición profunda, protección antienvejecimiento y retención de humedad.
+<b>Presentación:</b> Vitaminas en cápsulas.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-teal">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/products/43_a20f205d-706f-4234-a5f7-50f565e4ab87.png?v=1772158777&width=1000" alt="Shampoo Tinte Augeas">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Shampoo tinte para el cabello 3 en 1 color cafe oscuro augeas herbal hair 500ml</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Augeas herbal hair - champú tinte 3 en 1.
+Cuida el cuero cabelludo, repara raíces y ofrece un color brillante y duradero.
+<b>Contenido y tono:</b> 500ml color café oscuro.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-rose">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/1981682040340_1.jpg?v=1773176296&width=800" alt="Mascarilla Exfoliante para Pies Aichun Beauty">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Mascarilla para pies exfoliante con enzimas de papaya y niacinamida aichun beauty 40g 1 par</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Aichun beauty - peeling foot mask.
+Enzimas de papaya y niacinamida para eliminar callosidades, reparar talones y unificar el tono de la piel.
+<b>Contenido:</b> 40 g (1 par).</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-blue">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/580f05c7-b1f4-4f97-9089-c909e70c8833.jpg?v=1749681098&width=700" alt="Rimel Engol">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Rimel a prueba de agua engol collections 15g</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Engol collections – rímel a prueba de agua (waterproof).
+Resistencia total, volumen, longitud y pigmentación intensa.
+<b>Contenido:</b> 15 g.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-pink">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/27088011-f0f5-49a9-8b65-1644f87edc2f.jpg?v=1718904912&width=800" alt="Shampoo Tinte en Bolsa Augeas">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Shampoo tinte para el cabello en bolsa augeas herbal chestnut brown c-6 30ml</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Augeas herbal hair en bolsa. Cuidado capilar y doble acción para teñir y nutrir.
+<b>Contenido y tono:</b> 10 bolsas de 30ml color chestnut brown c-6.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-purple">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/00d53c64-468e-464a-9b13-3462c33527a8.jpg?v=1739395494&width=1800" alt="Crema de Pies Aichun Beauty">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Crema corporal para pies aclarante y reparadora aichun beauty 100g</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Aichun beauty whitening repair foot cream con colágeno y leche.
+Aclara manchas, repara talones agrietados y suaviza la piel.
+<b>Contenido:</b> 100 g.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-green">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/3023da5a-0e20-463b-8fd3-3118db9cb15b.jpg?v=1756164655&width=700" alt="Jabón Harmony">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jabon corporal en barra refrescante afrutado aroma a fresa harmony</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Harmony jabón refrescante afrutado con aroma a fresa.
+Hidratación activa con aloe vera y nutrición con extractos de frutas.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-yellow">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/6942445823902-1.jpg?v=1780595348&width=1000" alt="Bálsamo Facial Kormesic">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Balsamo facial en barra antiedad de colageno y botox kormesic 2.6g</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Kormesic bótox colágeno anti-wrinkle.
+Mejora la elasticidad, reduce arrugas y aporta hidratación concentrada en formato compacto.
+<b>Contenido:</b> 2.6 g.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-orange">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/807c32ac-5217-4c0e-b081-9971b3c471fb.jpg?v=1763761032&width=800" alt="Protector Solar Crema Blanqueadora SPF60 Yara Candy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Protector solar en crema blanqueadora spf60 200ml dupe de lattafa yara candy</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p><b>Spf60+ pa+++</b>, blanqueamiento + protector solar + aislamiento tres en uno.
+
+<b>Características principales:</b>
+Resiste los rayos ultravioletas para proteger la piel, prevenir las quemaduras solares y el bronceado, evita que los rayos ultravioleta de onda larga causen fotoenvejecimiento en la piel.
+
+<b>Contenido:</b> 200 ml.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-teal">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/4157976f-dd46-4297-b3df-46995642182c.jpg?v=1772562625&width=600" alt="Spray Depilador Corporal Kingyess">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Spray depilador corporal femenino retira el bello desde la raiz sin dolor kingyess 150ml</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Kingyess silky beauty spray depilación corporal para hombres y mujeres.
+
+<b>Beneficios principales:</b>
+Retira el vello desde la raíz sin dolor de forma rápida y práctica.
+
+<b>Contenido:</b> 150 ml.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-rose">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/669ebb3e-83dd-4e90-9792-a09e437ee60f.jpg?v=1767656710&width=700" alt="DELINEADOR DE OJOS DE LARGA DURACION A PRUEBA DE AGUA MILLION PAULINE">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Delineador de ojos de larga duracion a prueba de agua million pauline 5ml (dupe lattafa yara)</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Maquillaje económico million pauline eyeliner, delineador de ojos de larga duración, aprueba de agua, cont. 5ml.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-blue">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/7a848c71-b247-423f-ae11-b10d7fc4e27f.jpg?v=1769204077&width=700" alt="SET DE PESTAÑAS INDIVIDUALES STAY BEAUTIFUL">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Set de pestañas individuales de varias longitudes stay beautiful 60und</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Set de pestañas stay beautiful, pestañas individuales, mix de longitudes 1cm, 1.2cm y 1.4cm, efecto nature para aspecto natural, uso personal o professional, cont. 60pcs.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-pink">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2026-06-30T153449.214.png?v=1782855294&width=700" alt="RIMEL PARA PESTAÑAS ORGANICO SUPER LASH BY APPLE">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Rimel para pestañas organico color negro de larga duracion super lash by apple 13g</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Nombre del producto: Super lash by apple – máscara para pestañas orgánica (color negro, 13g).
+<b>Características principales:</b>
+<b>Fórmula clásica de alta eficiencia:</b> Reconocida por su excelente calidad y rendimiento, esta máscara aporta un color negro intenso y homogéneo desde la raíz hasta las puntas, logrando una mirada profunda, expresiva y despierta de inmediato.
+<b>Volumen y alargamiento sorprendente:</b> Diseñada con una consistencia ideal que envuelve cada pestaña de forma individual, ayudando a maximizar el volumen, definir la longitud y mantener el rizo elevado durante toda la jornada sin dejar grumos pesados.
+<b>Ingredientes naturales protectores:</b> Enriquecida con componentes orgánicos tradicionales que no solo embellecen, sino que también cuidan y nutren las pestañas, minimizando la caída y manteniéndolas flexibles y saludables.
+<b>Separación definida sin apelmazar:</b> Su cepillo aplicador está estructurado para peinar y separar las pestañas meticulosamente, distribuyendo el producto de manera uniforme y evitando que se peguen entre sí.
+<b>Larga duración y confort:</b> Ofrece una excelente fijación que resiste el ritmo del día a día sin descascararse ni manchar la zona de la ojera, siendo sumamente cómoda de llevar y fácil de retirar al momento de desmaquillarte.
+<b>Especificaciones:</b>
+<b>Marca:</b> Apple cosmetics (by apple).
+<b>Línea:</b> Super lash.
+<b>Tipo de producto:</b> Máscara de pestañas / rímel.
+<b>Color:</b> Negro.
+<b>Contenido neto:</b> 13 g.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-purple">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/a6691c62-af16-4d6a-9303-b51edca2f2e1_3629e450-e16f-4456-8b2e-8954d874956f.jpg?v=1780011761&width=700" alt="DELINEADOR DE OJOS LIQUIDO ROMANTIC RAIN">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Delineador de ojos liquido en lapiz con punta de fieltro de alta precision romantic rain (dupe de maybelline)</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p>Nombre del producto: Romantic rain – magic lápiz delineador de ojos de fieltro.
+<b>Tipo de producto:</b> Delineador líquido en formato plumón (pen) con punta de fieltro.
+<b>Especificaciones técnicas:</b>
+<b>Punta:</b> Fieltro de alta precisión (estilo plumón).
+<b>Efecto:</b> Permanente / larga duración.
+<b>Fórmula:</b> Secado rápido y resistente al roce.
+<b>Color:</b> Negro intenso profundo.
+<b>Categoría:</b> Maquillaje económico de alto rendimiento.
+<b>Beneficios principales:</b>
+<b>Trazo de alta precisión:</b> La punta de fieltro firme permite un control total, facilitando desde líneas ultra finas y discretas hasta el clásico cat-eye más dramático y grueso.
+<b>Fórmula permanente:</b> Diseñado para adherirse al párpado durante todo el día sin correrse, agrietarse o desvanecerse por el sudor o la humedad ambiental.
+<b>Secado instantáneo:</b> Su tecnología de secado rápido evita que el producto se transfiera al párpado superior inmediatamente después de aplicarlo.
+<b>Fácil manejo:</b> Ideal tanto para expertas como para principiantes, ya que el diseño tipo lápiz ofrece un agarre ergonómico superior a los delineadores con pincel móvil.
+<b>Color negro carbón:</b> Pigmentación rica y opaca desde la primera pasada, sin necesidad de repasar varias veces la misma línea.
+<b>Resistencia al rocío:</b> Aunque es de larga duración, su fórmula permite un desmaquillado eficiente con productos bifásicos sin maltratar la delicada piel del ojo.</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-green">
+                    <div class="product-image-container">
+                        <img src="https://www.tiendalafe.com/cdn/shop/files/4465d60c-89d4-4b46-8ca1-eff228bd9cd0.jpg?v=1765673477&width=700" alt="Set Cool Girl Its So Good To Be Bad">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Set cool girl its so good to be bad edp 40mlx2 (m) (aroma similar a carolina herrera good girl very glam)</div>
+                    </div>
+                    <div class="product-details-dropdown">
+                        <h4>Descripción</h4>
+                        <p><b>Perfume edp 40ml</b>
+<b>Perfume edp 40ml</b></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Soporte Técnico & Bienestar. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
